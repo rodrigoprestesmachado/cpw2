@@ -2,7 +2,7 @@
 # Componentes Vue
 <!-- .element: style="margin-bottom:40px; font-size: 50px; color:white; font-family: Marker Felt;" -->
 
-Peças, encomendas e telefonemas
+Arquivos .vue, props e eventos
 <!-- .element: style="margin-bottom:40px; font-size: 28px; color:white; font-family: arial;" -->
 
 Pressione 'F' para tela cheia
@@ -103,16 +103,16 @@ npm run dev
 
 
 <!-- .slide: data-background="#4AA791" data-transition="convex"  -->
-# Uma peça de Lego
+# O componente
 <!-- .element: style="margin-bottom:40px; font-size: 40px; font-family: Marker Felt; color:#2B2625" -->
 
-* Um **componente** é uma peça da interface com uma função só: uma saudação, um cartão, um formulário.
+* Um **componente** é um trecho da interface com uma função só: uma saudação, um cartão, um formulário.
 <!-- .element: style="margin-bottom:30px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
-* A mesma peça encaixa várias vezes. Cada encaixe pode carregar dados diferentes.
+* O mesmo componente pode aparecer várias vezes. Cada uso pode receber dados diferentes.
 <!-- .element: style="margin-bottom:30px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
-* A página é a montagem. O arquivo `.vue` é a peça guardada na caixa.
+* A página junta esses componentes. Cada um fica num arquivo `.vue`.
 <!-- .element: style="margin-bottom:30px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
 
@@ -126,7 +126,7 @@ npm run dev
 * **script:** os dados e as funções.
 <!-- .element: style="margin-bottom:30px; font-size: 24px; font-family: arial; color:#F5F5F5" -->
 
-* **style:** a pintura dessa peça.
+* **style:** o CSS desse componente.
 <!-- .element: style="margin-bottom:30px; font-size: 24px; font-family: arial; color:#F5F5F5" -->
 
 * Os três moram juntos. A ordem é livre. Nesta aula o template vem primeiro.
@@ -174,7 +174,7 @@ const curso = 'CPW2'
 
 
 <!-- .slide: data-background="#4AA791" data-transition="convex"  -->
-# A tinta fica na peça
+# O CSS com scoped
 <!-- .element: style="margin-bottom:16px; font-size: 40px; font-family: Marker Felt; color:#2B2625" -->
 
 ```html
@@ -189,12 +189,12 @@ p {
 * `scoped` limita o CSS a este componente.
 <!-- .element: style="margin-bottom:16px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
-* Outra peça pode ter um `<p>` de outra cor. A tinta desta aqui fica nela.
+* Outro componente pode ter um `<p>` de outra cor. O CSS deste fica nele.
 <!-- .element: style="margin-bottom:16px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
 
 <!-- .slide: data-background="#4AA791" data-transition="convex"  -->
-# Encaixar no App.vue
+# Usar no App.vue
 <!-- .element: style="margin-bottom:16px; font-size: 40px; font-family: Marker Felt; color:#2B2625" -->
 
 ```html
@@ -211,21 +211,21 @@ import Saudacao from './components/Saudacao.vue'
 * O `import` já deixa a tag disponível. A inicial maiúscula marca que é componente, e HTML comum segue em minúsculas.
 <!-- .element: style="margin-bottom:12px; font-size: 20px; font-family: arial; color:#F5F5F5" -->
 
-* `App.vue` é a primeira peça que o projeto mostra. As outras encaixam nela.
+* `App.vue` é o primeiro componente que o projeto mostra. Os outros são usados nele.
 <!-- .element: style="margin-bottom:12px; font-size: 20px; font-family: arial; color:#F5F5F5" -->
 
 
 <!-- .slide: data-background="#4AA791" data-transition="convex"  -->
-# Props: a encomenda
+# Props
 <!-- .element: style="margin-bottom:40px; font-size: 40px; font-family: Marker Felt; color:#2B2625" -->
 
-* O pai entrega um dado. O filho recebe e mostra.
+* O pai envia um dado. O filho recebe e mostra.
 <!-- .element: style="margin-bottom:30px; font-size: 24px; font-family: arial; color:#F5F5F5" -->
 
-* Analogia: a encomenda chega com um rótulo. O rótulo `nome` carrega o texto da saudação.
+* O nome da prop, por exemplo `nome`, identifica o dado da saudação.
 <!-- .element: style="margin-bottom:30px; font-size: 24px; font-family: arial; color:#F5F5F5" -->
 
-* Cada uso da mesma peça pode receber uma encomenda diferente.
+* Cada uso do mesmo componente pode receber um valor diferente.
 <!-- .element: style="margin-bottom:30px; font-size: 24px; font-family: arial; color:#F5F5F5" -->
 
 
@@ -249,7 +249,7 @@ defineProps({
 ```
 <!-- .element: style="margin-bottom:12px; font-size: 16px; font-family: Courier New; background-color: white" -->
 
-* `defineProps` lista o que a peça aceita. `required: true` pede que o pai envie `nome`.
+* `defineProps` lista o que o componente aceita. `required: true` pede que o pai envie `nome`.
 <!-- .element: style="margin-bottom:12px; font-size: 20px; font-family: arial; color:#F5F5F5" -->
 
 
@@ -274,7 +274,7 @@ defineProps({
 
 
 <!-- .slide: data-background="#4AA791" data-transition="convex"  -->
-# ref é a caixa
+# A ref
 <!-- .element: style="margin-bottom:16px; font-size: 40px; font-family: Marker Felt; color:#2B2625" -->
 
 ```html
@@ -289,12 +289,12 @@ const aluno = ref('Ana')
 * `ref` guarda um dado reativo, o papel de `data()` na aula com CDN.
 <!-- .element: style="margin-bottom:16px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
-* No script, leia `aluno.value`. No template, escreva `aluno`. O Vue abre a caixa.
+* No script, leia `aluno.value`. No template, escreva `aluno`.
 <!-- .element: style="margin-bottom:16px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
 
 <!-- .slide: data-background="#4AA791" data-transition="convex"  -->
-# A mesma peça, dois nomes
+# O mesmo componente, dois nomes
 <!-- .element: style="margin-bottom:20px; font-size: 40px; font-family: Marker Felt; color:#2B2625" -->
 
 ```html
@@ -303,7 +303,7 @@ const aluno = ref('Ana')
 ```
 <!-- .element: style="margin-bottom:20px; font-size: 22px; font-family: Courier New; background-color: white" -->
 
-* Dois encaixes, duas encomendas, duas saudações na tela.
+* Dois usos, dois nomes, duas saudações na tela.
 <!-- .element: style="margin-bottom:20px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
 * O arquivo `Saudacao.vue` continua um só.
@@ -311,16 +311,16 @@ const aluno = ref('Ana')
 
 
 <!-- .slide: data-background="#4AA791" data-transition="convex"  -->
-# O telefonema
+# O evento
 <!-- .element: style="margin-bottom:40px; font-size: 40px; font-family: Marker Felt; color:#2B2625" -->
 
-* A encomenda desce, do pai para o filho. O clique nasce dentro do filho.
+* A prop desce, do pai para o filho. O clique nasce dentro do filho.
 <!-- .element: style="margin-bottom:30px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
-* O filho liga para o pai. O nome do evento é o assunto da ligação, por exemplo `cumprimentou`.
+* O filho avisa o pai com um evento, por exemplo `cumprimentou`.
 <!-- .element: style="margin-bottom:30px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
-* Quem muda o dado do pai é o pai, na função que atende a ligação.
+* Quem muda o dado do pai é o pai, na função que escuta o evento.
 <!-- .element: style="margin-bottom:30px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
 
@@ -343,12 +343,12 @@ function avisar() {
 ```
 <!-- .element: style="margin-bottom:12px; font-size: 16px; font-family: Courier New; background-color: white" -->
 
-* `defineEmits` lista os eventos da peça. `emit('cumprimentou')` faz a ligação.
+* `defineEmits` lista os eventos do componente. `emit('cumprimentou')` dispara o evento.
 <!-- .element: style="margin-bottom:12px; font-size: 20px; font-family: arial; color:#F5F5F5" -->
 
 
 <!-- .slide: data-background="#4AA791" data-transition="convex"  -->
-# O pai atende
+# O pai escuta
 <!-- .element: style="margin-bottom:16px; font-size: 40px; font-family: Marker Felt; color:#2B2625" -->
 
 ```html
@@ -365,7 +365,7 @@ function avisar() {
 
 
 <!-- .slide: data-background="#4AA791" data-transition="convex"  -->
-# O recado leva o nome
+# O evento leva o nome
 <!-- .element: style="margin-bottom:16px; font-size: 40px; font-family: Marker Felt; color:#2B2625" -->
 
 ```html
@@ -380,7 +380,7 @@ function registrar(nome) {
 ```
 <!-- .element: style="margin-bottom:12px; font-size: 18px; font-family: Courier New; background-color: white" -->
 
-* O segundo argumento viaja junto com o evento. O pai recebe esse valor no parâmetro.
+* O segundo argumento vai junto com o evento. O pai recebe esse valor no parâmetro.
 <!-- .element: style="margin-bottom:12px; font-size: 20px; font-family: arial; color:#F5F5F5" -->
 
 * No script, o nome da prop fica em `props.nome`. No template, escreva `nome`.
@@ -391,10 +391,10 @@ function registrar(nome) {
 # Desce e sobe
 <!-- .element: style="margin-bottom:40px; font-size: 40px; font-family: Marker Felt; color:#2B2625" -->
 
-* **Props:** a encomenda desce do pai para o filho.
+* **Props:** descem do pai para o filho.
 <!-- .element: style="margin-bottom:30px; font-size: 24px; font-family: arial; color:#F5F5F5" -->
 
-* **Eventos:** o telefonema sobe do filho para o pai.
+* **Eventos:** sobem do filho para o pai.
 <!-- .element: style="margin-bottom:30px; font-size: 24px; font-family: arial; color:#F5F5F5" -->
 
 * Esse caminho de mão única deixa a tela previsível. Cada dado tem um dono.
