@@ -421,9 +421,10 @@ tag e o `emit` usam **kebab-case**, com o mesmo texto nos dois lados:
 `emit('livro-salvo')` e `@livro-salvo`.
 {: .fs-3 }
 
-Em exemplos antigos da disciplina, escritos com Options API (`export default`,
-`data()`, `methods`), esse evento aparece como `this.$emit`. Nos arquivos
-desta aula a função é `emit`, criada por `defineEmits`.
+A aula de Vue com CDN escrevia a aplicação como um objeto, com `data()` e
+`methods`. Um arquivo `.vue` aceita esse formato: o objeto começa com
+`export default` e o `<script>` fica sem `setup`. O exemplo completo fecha
+esta parte, depois dos dois arquivos com `<script setup>`.
 {: .fs-3 }
 
 ### Os dois arquivos juntos 🤝
@@ -500,6 +501,90 @@ flowchart TD
 {: .fs-3 }
 
 Props descem ⬇️. Eventos sobem ⬆️. Cada dado tem um dono, e a tela fica previsível 🎯.
+{: .fs-3 }
+
+### A mesma tela com export default
+
+`src/components/Saudacao.vue`:
+{: .fs-3 }
+
+```html
+<template>
+  <div>
+    <p>Olá, {{ nome }}!</p>
+    <button @click="avisar">Dizer olá</button>
+  </div>
+</template>
+
+<script>
+export default {
+  props: {
+    nome: {
+      type: String,
+      required: true
+    }
+  },
+  emits: ['cumprimentou'],
+  methods: {
+    avisar() {
+      this.$emit('cumprimentou', this.nome)
+    }
+  }
+}
+</script>
+
+<style scoped>
+p {
+  color: teal;
+}
+</style>
+```
+{: .fs-3 }
+
+`src/App.vue`:
+{: .fs-3 }
+
+```html
+<template>
+  <Saudacao nome="Ana" @cumprimentou="registrar" />
+  <Saudacao nome="Bruno" @cumprimentou="registrar" />
+  <p>{{ recado }}</p>
+</template>
+
+<script>
+import Saudacao from './components/Saudacao.vue'
+
+export default {
+  components: {
+    Saudacao
+  },
+  data() {
+    return {
+      recado: 'Ninguém cumprimentou ainda.'
+    }
+  },
+  methods: {
+    registrar(nome) {
+      this.recado = nome + ' cumprimentou.'
+    }
+  }
+}
+</script>
+```
+{: .fs-3 }
+
+A tela faz o mesmo. O clique da Ana mostra "Ana cumprimentou." e o do Bruno
+mostra "Bruno cumprimentou.".
+{: .fs-3 }
+
+No filho, a prop fica dentro de `props`. No template, `nome` continua solto.
+No método, o valor é `this.nome`. O evento entra na lista `emits` e sai por
+`this.$emit`.
+{: .fs-3 }
+
+No pai, `recado` nasce em `data()` e a função fica em `methods`. A atribuição
+é `this.recado = ...`, sem `.value`. O `import` sozinho não cria a tag. O pai
+registra o filho em `components`.
 {: .fs-3 }
 
 ## Exercícios de fixação práticos 🛠️
