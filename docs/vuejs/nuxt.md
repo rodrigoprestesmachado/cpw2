@@ -102,7 +102,7 @@ components: [
 ```
 {: .fs-3 }
 
-Como escrever esses arquivos — `<template>`, `<script>`, `$emit` e o fluxo de
+Como escrever esses arquivos — `<template>`, `<script setup>`, `emit` e o fluxo de
 dados — está na aula de
 [Componentes](https://cpw2.rpmhub.dev/vuejs/components.html). Os
 [Slots](https://cpw2.rpmhub.dev/vuejs/slots.html) aprofundam a composição da

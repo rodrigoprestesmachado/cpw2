@@ -82,7 +82,7 @@ O pai ouve o evento e faz o `push`.
 Pronto quando ainda der para adicionar, mas o input não estiver no pai.
 {: .fs-3 }
 
-Se travar, volte a `$emit` na aula de
+Se travar, volte a `emit` na aula de
 [Componentes](https://cpw2.rpmhub.dev/vuejs/components.html).
 {: .fs-3 }
 
@@ -171,9 +171,8 @@ Passe o pai, o `TaskItem` e o `TaskForm` para arquivos `.vue`, cada um com
 `<template>` e `<script>`. O comportamento da Parte 4 permanece.
 {: .fs-3 }
 
-Pode seguir o
-[tutorial de projeto Vue no W3Schools](https://www.w3schools.com/vue/vue_scale-up.php)
-ou a aula de [Nuxt](https://cpw2.rpmhub.dev/vuejs/nuxt.html).
+Para criar o projeto, siga a parte 1 da aula de
+[Componentes](https://cpw2.rpmhub.dev/vuejs/components.html).
 {: .fs-3 }
 
 Pronto quando `npm run dev` abrir a lista e o CRUD continuar igual.
