@@ -524,9 +524,6 @@ Pressione 'F' para tela cheia
 * **Componentes**: arquivos `.vue` com `<template>`, `<script>` e `<style>` — continue na [aula de Componentes](https://cpw2.rpmhub.dev/vuejs/components.html).
 <!-- .element: style="margin-bottom:30px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 
-* **Nuxt.js**: framework sobre o Vue, com roteamento e SSR — continue na [aula de Nuxt](https://cpw2.rpmhub.dev/vuejs/nuxt.html).
-<!-- .element: style="margin-bottom:30px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
-
 * **Composition API**: forma moderna de organizar a lógica dos componentes (alternativa ao `data`/`methods`/`computed`).
 <!-- .element: style="margin-bottom:30px; font-size: 22px; font-family: arial; color:#F5F5F5" -->
 

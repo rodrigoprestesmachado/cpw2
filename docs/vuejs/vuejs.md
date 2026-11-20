@@ -492,9 +492,7 @@ direto no navegador.
 
 Quando a aplicação cresce, o próximo passo é organizar a interface em
 [componentes](https://cpw2.rpmhub.dev/vuejs/components.html), inclusive em
-arquivos `.vue`. Em projetos maiores, o
-[Nuxt.js](https://cpw2.rpmhub.dev/vuejs/nuxt.html) entra com roteamento,
-páginas e estrutura de projeto.
+arquivos `.vue`.
 {: .fs-3 }
 
 ## Exercícios de Fixação Práticos

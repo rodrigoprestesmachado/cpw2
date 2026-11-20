@@ -8,8 +8,8 @@ nav_order: 1
 # Exercícios - 2a Avaliação
 
 Esta página reúne, em um único lugar, os links para os exercícios de fixação
-dos tópicos que fazem parte da segunda parte da disciplina. Use-a para revisar
-antes da avaliação.
+dos tópicos da segunda avaliação, na mesma ordem do simulado: Promise, Vue.js,
+componentes Vue e HTTP.
 {: .fs-3 }
 
 ## Promise
@@ -19,17 +19,17 @@ antes da avaliação.
 * [Exercício de Fixação Teórico](https://cpw2.rpmhub.dev/promise/promise.html#exercício-de-fixação-teórico)
 {: .fs-3 }
 
-## Vue
+## Vue.js
 
 * [Exercícios de Fixação Práticos](https://cpw2.rpmhub.dev/vuejs/vuejs.html#exercícios-de-fixação-práticos)
 * [Exercício de Fixação Teórico](https://cpw2.rpmhub.dev/vuejs/vuejs.html#exercício-de-fixação-teórico)
 * [Exercícios de projeto sobre Vue.js](https://cpw2.rpmhub.dev/exercicios/vue.html)
 {: .fs-3 }
 
-## JSON
+## Componentes
 
-* [Exercícios de Fixação Práticos sobre JSON (em Objetos)](https://cpw2.rpmhub.dev/objetos/objeto.html#exercícios-de-fixação-práticos-sobre-json-)
-* [Exercício de Fixação Teórico sobre JSON (em Objetos)](https://cpw2.rpmhub.dev/objetos/objeto.html#exercício-de-fixação-teórico-sobre-json-)
+* [Exercícios de fixação práticos](https://cpw2.rpmhub.dev/vuejs/components.html#exercícios-de-fixação-práticos-)
+* [Exercício de fixação teórico](https://cpw2.rpmhub.dev/vuejs/components.html#exercício-de-fixação-teórico-)
 {: .fs-3 }
 
 ## HTTP

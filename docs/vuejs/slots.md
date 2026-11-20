@@ -3,6 +3,8 @@ layout: default
 title: Slots
 parent: Frameworks
 nav_order: 23
+nav_exclude: true
+search_exclude: true
 ---
 
 # Slots

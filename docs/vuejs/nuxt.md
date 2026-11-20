@@ -3,6 +3,8 @@ layout: default
 title: Nuxt
 parent: Frameworks
 nav_order: 24
+nav_exclude: true
+search_exclude: true
 ---
 
 {% raw %}
@@ -104,9 +106,7 @@ components: [
 
 Como escrever esses arquivos — `<template>`, `<script setup>`, `emit` e o fluxo de
 dados — está na aula de
-[Componentes](https://cpw2.rpmhub.dev/vuejs/components.html). Os
-[Slots](https://cpw2.rpmhub.dev/vuejs/slots.html) aprofundam a composição da
-interface.
+[Componentes](https://cpw2.rpmhub.dev/vuejs/components.html).
 {: .fs-3 }
 
 ## Bulma e Font Awesome
