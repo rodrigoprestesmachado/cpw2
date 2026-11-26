@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+
+  <!-- Q01 - Promise (estados) -->
+  <question type="multichoice">
+    <name>
+      <text>Q01 - Promise (estados)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Uma <code>Promise</code> foi criada e a operação assíncrona que ela representa ainda não terminou. Em qual estado ela se encontra?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Uma <code>Promise</code> que ainda não terminou está em <code>pending</code>; depois passa a <code>fulfilled</code> (sucesso) ou <code>rejected</code> (falha).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<code>pending</code>]]></text>
+      <feedback format="html"><text><![CDATA[Enquanto a operação não termina, a <code>Promise</code> fica em <code>pending</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>fulfilled</code>]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>fulfilled</code> é o estado de uma <code>Promise</code> que já terminou com sucesso.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>rejected</code>]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>rejected</code> é o estado de uma <code>Promise</code> que já terminou com falha.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>waiting</code>]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>waiting</code> não é um estado de <code>Promise</code>; os estados são <code>pending</code>, <code>fulfilled</code> e <code>rejected</code>.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>facil</text></tag>
+      <tag><text>conceitual</text></tag>
+      <tag><text>promise</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q02 - Vue.js (v-model) -->
+  <question type="multichoice">
+    <name>
+      <text>Q02 - Vue.js (v-model e interpolação)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Observe a página abaixo, que carrega o Vue por CDN:</p>
+<pre><code>&lt;div id="app"&gt;
+  &lt;input v-model="nome"&gt;
+  &lt;p&gt;Olá, {{ nome }}!&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  Vue.createApp({
+    data() {
+      return { nome: 'Ana' }
+    }
+  }).mount('#app')
+&lt;/script&gt;</code></pre>
+<p>O usuário apaga o conteúdo do campo e digita <code>Bruno</code>. O que o parágrafo passa a exibir?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><code>v-model</code> cria uma ligação de mão dupla: ao digitar, <code>nome</code> muda e a interpolação <code>{{ nome }}</code> é atualizada automaticamente pela reatividade do Vue.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<code>Olá, Bruno!</code>]]></text>
+      <feedback format="html"><text><![CDATA[O <code>v-model</code> atualiza <code>nome</code> a cada tecla, e a interpolação reflete o novo valor.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>Olá, Ana!</code>, pois <code>data()</code> só é lido quando a aplicação é criada.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>data()</code> define o estado inicial, mas esse estado é reativo: quando muda, a tela é atualizada.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>Olá, {{ nome }}!</code>, pois a interpolação não funciona dentro de <code>&lt;p&gt;</code>.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. A interpolação funciona em qualquer elemento dentro do elemento montado (<code>#app</code>).]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Nada muda até que a página seja recarregada.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. A reatividade do Vue atualiza a tela imediatamente, sem recarregar a página.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>facil</text></tag>
+      <tag><text>vue</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q03 - Componentes (props) -->
+  <question type="multichoice">
+    <name>
+      <text>Q03 - Componentes (papel da prop)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Em um componente Vue, qual é o papel de uma <em>prop</em>?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Props descem do componente pai para o componente filho; avisar o pai de que algo aconteceu é papel dos eventos emitidos (<code>emit</code>).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Levar um dado do componente pai para o componente filho.]]></text>
+      <feedback format="html"><text><![CDATA[Props são o canal pelo qual o pai envia dados para o filho.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Avisar o componente pai de que algo aconteceu no filho, como um clique.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. Esse é o papel dos eventos emitidos pelo filho (<code>emit</code>).]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Guardar os estilos CSS com escopo do componente.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. Estilos com escopo ficam no bloco <code>&lt;style scoped&gt;</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Registrar os ganchos do ciclo de vida do componente.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. Ganchos de ciclo de vida são funções como <code>mounted</code> / <code>onMounted</code>, não props.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>facil</text></tag>
+      <tag><text>conceitual</text></tag>
+      <tag><text>componentes</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q04 - HTTP (códigos de status) -->
+  <question type="multichoice">
+    <name>
+      <text>Q04 - HTTP (código de status)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Um cliente envia <code>GET /produtos/999</code>, mas não existe produto com esse identificador. Qual código de status o servidor deve devolver?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><code>404 Not Found</code> indica que o recurso não existe; <code>200</code> e <code>201</code> são códigos de sucesso e <code>500</code> indica erro interno do servidor.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<code>404</code>]]></text>
+      <feedback format="html"><text><![CDATA[<code>404 Not Found</code> é o código para recurso inexistente.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>200</code>]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>200 OK</code> indica sucesso, e o produto não foi encontrado.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>201</code>]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>201 Created</code> indica que um recurso foi criado, normalmente em resposta a um <code>POST</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>500</code>]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>500 Internal Server Error</code> indica uma falha no servidor, não a ausência do recurso.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>facil</text></tag>
+      <tag><text>conceitual</text></tag>
+      <tag><text>http</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q05 - HTTP (requisição) -->
+  <question type="multichoice">
+    <name>
+      <text>Q05 - HTTP (estrutura da requisição)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Observe a requisição HTTP abaixo:</p>
+<pre><code>GET /api/alunos?turma=3 HTTP/1.1
+Host: escola.exemplo.com
+Accept: application/json</code></pre>
+<p>Qual afirmação está correta?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>A primeira linha traz o método, o caminho do recurso e a versão do protocolo. Uma requisição <code>GET</code> como essa não tem corpo, e o cabeçalho <code>Accept</code> apenas informa o formato desejado na resposta. O cabeçalho <code>Host</code> identifica o servidor, não o caminho.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[O método é <code>GET</code>, o recurso solicitado é <code>/api/alunos?turma=3</code> e a mensagem não tem corpo.]]></text>
+      <feedback format="html"><text><![CDATA[A primeira linha indica método e caminho; o parâmetro <code>turma=3</code> vai na URL (query string), e não há corpo.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[O método é <code>POST</code>, pois a requisição envia o parâmetro <code>turma=3</code> ao servidor.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. O método aparece na primeira linha (<code>GET</code>); parâmetros na query string não tornam a requisição um <code>POST</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[A requisição tem um corpo em JSON, indicado pelo cabeçalho <code>Accept</code>.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>Accept</code> indica o formato desejado na <strong>resposta</strong>; o tipo de um corpo enviado seria indicado por <code>Content-Type</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[O caminho do recurso é <code>escola.exemplo.com</code>, informado no cabeçalho <code>Host</code>.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>Host</code> identifica o servidor; o caminho do recurso está na primeira linha.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>facil</text></tag>
+      <tag><text>http</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q06 - Vue.js (v-if x v-show) -->
+  <question type="multichoice">
+    <name>
+      <text>Q06 - Vue.js (v-if e v-show)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Qual a diferença entre as diretivas <code>v-if</code> e <code>v-show</code>?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><code>v-if</code> cria ou remove o elemento do DOM conforme a condição; <code>v-show</code> mantém o elemento no DOM e apenas alterna <code>display: none</code>.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<code>v-if</code> remove o elemento do DOM quando a condição é falsa, enquanto <code>v-show</code> o mantém no DOM e apenas o esconde com CSS.]]></text>
+      <feedback format="html"><text><![CDATA[<code>v-if</code> cria/remove o elemento; <code>v-show</code> só alterna <code>display: none</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Não há diferença; são apenas nomes alternativos para a mesma diretiva.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. As duas escondem o conteúdo de formas diferentes: uma remove do DOM, a outra usa CSS.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>v-show</code> remove o elemento do DOM quando a condição é falsa, enquanto <code>v-if</code> apenas o esconde com CSS.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. Os papéis estão invertidos.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>v-if</code> só funciona dentro de arquivos <code>.vue</code>, e <code>v-show</code> só funciona com o Vue por CDN.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. As duas diretivas funcionam tanto com o Vue por CDN quanto em arquivos <code>.vue</code>.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>facil</text></tag>
+      <tag><text>conceitual</text></tag>
+      <tag><text>vue</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q07 - Promise (ordem de execução) -->
+  <question type="multichoice">
+    <name>
+      <text>Q07 - Promise (ordem de execução, then e catch)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Qual a saída no console ao executar o código abaixo?</p>
+<pre><code>console.log('1');
+
+const p = new Promise((resolve, reject) =&gt; {
+  reject('falhou');
+});
+
+p.then((v) =&gt; console.log('2: ' + v))
+ .catch((e) =&gt; console.log('3: ' + e));
+
+console.log('4');</code></pre>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>O executor da <code>Promise</code> roda de forma síncrona, mas os callbacks de <code>then</code>/<code>catch</code> só rodam depois que o código síncrono termina (<code>1</code> e <code>4</code>). A rejeição atravessa o <code>then</code>, que não tem tratador de erro, e cai no <code>catch</code>.</p>
+<p>Saída: <code>1</code>, <code>4</code>, <code>3: falhou</code>.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<code>1</code>, <code>4</code>, <code>3: falhou</code>]]></text>
+      <feedback format="html"><text><![CDATA[O código síncrono roda primeiro (1 e 4); depois a rejeição pula o <code>then</code> e é tratada no <code>catch</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>1</code>, <code>2: falhou</code>, <code>4</code>]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. A <code>Promise</code> foi rejeitada, então o callback do <code>then</code> não executa; além disso, os callbacks só rodam após o código síncrono.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>1</code>, <code>3: falhou</code>, <code>4</code>]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. O <code>catch</code> é executado de forma assíncrona, somente depois de <code>console.log('4')</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>1</code>, <code>4</code>, <code>2: falhou</code>, <code>3: falhou</code>]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. Em uma <code>Promise</code> rejeitada, o callback de sucesso do <code>then</code> não é executado.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>media</text></tag>
+      <tag><text>promise</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q08 - Componentes (props e emit) -->
+  <question type="multichoice">
+    <name>
+      <text>Q08 - Componentes (props e eventos emitidos)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Considere o componente filho <code>Contador.vue</code>:</p>
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+
+const props = defineProps({ inicio: Number })
+const emit = defineEmits(['alterou'])
+const total = ref(props.inicio)
+
+function somar() {
+  total.value++
+  emit('alterou', total.value)
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="somar"&gt;{{ total }}&lt;/button&gt;
+&lt;/template&gt;</code></pre>
+<p>E o componente pai:</p>
+<pre><code>&lt;script setup&gt;
+import { ref } from 'vue'
+import Contador from './Contador.vue'
+
+const ultimo = ref('nenhum')
+
+function registrar(valor) {
+  ultimo.value = valor
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;Contador :inicio="5" @alterou="registrar" /&gt;
+  &lt;p&gt;Último: {{ ultimo }}&lt;/p&gt;
+&lt;/template&gt;</code></pre>
+<p>O usuário clica <strong>duas vezes</strong> no botão. O que aparece na tela?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><code>:inicio="5"</code> passa o número <code>5</code> como prop; <code>total</code> começa em 5. Cada clique soma 1 (6, depois 7) e emite o evento <code>alterou</code> com o novo total, que o pai guarda em <code>ultimo</code> pela função <code>registrar</code>.</p>
+<p>Resultado: botão <code>7</code> e parágrafo <code>Último: 7</code>.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Botão <code>7</code> e parágrafo <code>Último: 7</code>.]]></text>
+      <feedback format="html"><text><![CDATA[O total parte de 5, vai a 6 e 7, e a cada clique o filho emite <code>alterou</code>, que o pai trata atualizando <code>ultimo</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Botão <code>5</code> e parágrafo <code>Último: nenhum</code>, pois o pai só recebe valores do filho por <code>v-model</code>.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. O filho altera seu próprio estado (<code>total</code>) e comunica o pai por meio do evento emitido, sem precisar de <code>v-model</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Botão <code>7</code> e parágrafo <code>Último: nenhum</code>, pois o evento altera apenas o estado do filho.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. O pai escuta <code>@alterou</code> e, em <code>registrar</code>, atualiza <code>ultimo</code> com o valor recebido.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Botão <code>2</code> e parágrafo <code>Último: 2</code>, pois <code>total</code> começa em zero.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>total</code> é inicializado com <code>props.inicio</code>, que vale 5.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>media</text></tag>
+      <tag><text>componentes</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q09 - Promise (async/await) -->
+  <question type="multichoice">
+    <name>
+      <text>Q09 - Promise (async e await)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Sobre o uso de <code>async</code> e <code>await</code> com Promises, qual afirmação está correta?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><code>async</code> faz a função retornar uma <code>Promise</code> (o valor do <code>return</code> vira o valor resolvido). <code>await</code> suspende apenas a função assíncrona, liberando o restante do código, e só pode ser usado dentro de funções <code>async</code> (exceto no nível superior de módulos).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Uma função declarada com <code>async</code> sempre retorna uma <code>Promise</code>, e o <code>await</code> pausa apenas a execução dessa função até a <code>Promise</code> ser resolvida, sem bloquear o restante do programa.]]></text>
+      <feedback format="html"><text><![CDATA[<code>async</code> sempre devolve uma <code>Promise</code>, e <code>await</code> suspende só a função assíncrona, sem travar a página.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[O <code>await</code> transforma a <code>Promise</code> em código síncrono, bloqueando toda a página até que a operação termine.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>await</code> apenas dá aparência síncrona ao código; ele suspende a função assíncrona, mas o restante do programa continua executando.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[O <code>await</code> pode ser usado dentro de qualquer função comum, mesmo que ela não tenha sido declarada com <code>async</code>.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. Usar <code>await</code> em uma função comum gera erro de sintaxe; ela precisa ser declarada com <code>async</code>.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Uma função declarada com <code>async</code> devolve diretamente o valor do seu <code>return</code>, e não uma <code>Promise</code>.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. O valor do <code>return</code> é embrulhado em uma <code>Promise</code> resolvida com esse valor.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>media</text></tag>
+      <tag><text>conceitual</text></tag>
+      <tag><text>promise</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q10 - Promise (fetch e status 404) -->
+  <question type="multichoice">
+    <name>
+      <text>Q10 - Promise (fetch, async/await e resposta 404)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Considere a função abaixo:</p>
+<pre><code>async function buscarUsuarios() {
+  try {
+    const resposta = await fetch('https://test.com/users');
+    const dados = await resposta.json();
+    console.log('Sucesso:', dados);
+  } catch (erro) {
+    console.log('Falha:', erro.message);
+  }
+}
+
+buscarUsuarios();</code></pre>
+<p>O servidor responde com status <code>404</code> e o corpo <code>{"erro": "não encontrado"}</code>. O que é exibido no console?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><code>fetch()</code> resolve normalmente para respostas 4xx/5xx; ele só rejeita a <code>Promise</code> em falhas de rede. Como o código não verifica <code>resposta.ok</code> (ou <code>resposta.status</code>), o JSON de erro é lido e tratado como sucesso.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<code>Sucesso: { erro: 'não encontrado' }</code>, pois <code>fetch()</code> só rejeita em falhas de rede, e o código não verifica <code>resposta.ok</code>.]]></text>
+      <feedback format="html"><text><![CDATA[Uma resposta 404 ainda é uma resposta HTTP válida: <code>fetch()</code> resolve, <code>json()</code> lê o corpo e o <code>console.log</code> de sucesso é executado.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>Falha: 404</code>, pois <code>fetch()</code> rejeita a <code>Promise</code> sempre que recebe um código 4xx.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>fetch()</code> não rejeita por causa de códigos 4xx/5xx; é preciso verificar <code>resposta.ok</code> manualmente.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Nada, pois o <code>catch</code> intercepta a resposta antes do <code>console.log</code>.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. Nenhum erro é lançado, então o <code>catch</code> não é executado; e, se fosse, ele também exibiria uma mensagem.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<code>Falha: undefined</code>, pois <code>resposta.json()</code> não pode ser chamado em respostas com erro.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>json()</code> lê qualquer corpo em JSON válido, independentemente do código de status.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>dificil</text></tag>
+      <tag><text>promise</text></tag>
+      <tag><text>http</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q11 - Vue.js (lista, métodos e mounted) -->
+  <question type="multichoice">
+    <name>
+      <text>Q11 - Vue.js (v-for, v-if/v-else, methods e mounted)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Observe a aplicação abaixo:</p>
+<pre><code>&lt;div id="app"&gt;
+  &lt;input v-model="novaTarefa"&gt;
+  &lt;button @click="adicionar"&gt;Adicionar&lt;/button&gt;
+  &lt;p v-if="tarefas.length === 0"&gt;Nenhuma tarefa cadastrada&lt;/p&gt;
+  &lt;ul v-else&gt;
+    &lt;li v-for="t in tarefas"&gt;{{ t }}&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  Vue.createApp({
+    data() {
+      return { tarefas: [], novaTarefa: '' }
+    },
+    methods: {
+      adicionar() {
+        this.tarefas.push(this.novaTarefa)
+        this.novaTarefa = ''
+      }
+    },
+    mounted() {
+      this.tarefas.push('Estudar')
+    }
+  }).mount('#app')
+&lt;/script&gt;</code></pre>
+<p>Após a página carregar, o usuário digita <code>Ler</code> no campo e clica <strong>DUAS VEZES</strong> em "Adicionar". Qual é o resultado na tela?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<ul>
+<li><code>mounted</code> executa depois que <code>data()</code> foi criado e a aplicação foi montada, adicionando <code>Estudar</code>.</li>
+<li>O 1º clique adiciona <code>Ler</code> e limpa o campo (<code>novaTarefa = ''</code>, refletido no input pelo <code>v-model</code>).</li>
+<li>O 2º clique adiciona a string vazia, pois o método não valida o campo.</li>
+</ul>
+<p>Resultado: lista com <code>Estudar</code>, <code>Ler</code> e um item vazio; o campo fica vazio.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[Uma lista com três itens: <code>Estudar</code>, <code>Ler</code> e um item vazio; o campo fica vazio.]]></text>
+      <feedback format="html"><text><![CDATA[<code>mounted</code> adiciona Estudar; o 1º clique adiciona Ler e limpa o campo; o 2º clique adiciona <code>''</code>, já que não há validação.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Uma lista com <code>Estudar</code> e <code>Ler</code>; o segundo clique não adiciona nada, pois o campo está vazio.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. O método <code>adicionar</code> não verifica se o campo está vazio; ele faz <code>push</code> da string vazia.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Uma lista com <code>Estudar</code>, <code>Ler</code> e <code>Ler</code>, pois o <code>v-model</code> mantém o texto digitado no campo.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. O <code>v-model</code> é de mão dupla: quando o método faz <code>novaTarefa = ''</code>, o campo também é limpo.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[A mensagem "Nenhuma tarefa cadastrada", pois <code>mounted</code> executa antes de <code>data()</code> e o item <code>Estudar</code> se perde.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. <code>mounted</code> executa depois que o estado de <code>data()</code> já existe e a aplicação foi montada.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>dificil</text></tag>
+      <tag><text>vue</text></tag>
+    </tags>
+  </question>
+
+  <!-- Q12 - Componentes (alterar prop) -->
+  <question type="multichoice">
+    <name>
+      <text>Q12 - Componentes (fluxo de dados: alteração de prop)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Um componente filho recebe do pai a prop <code>quantidade</code> e precisa mudar esse valor. Como isso deve ser feito no Vue?</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>Props descem do pai para o filho e são somente leitura no filho; eventos sobem do filho para o pai. O filho emite um evento com o novo valor, e o pai, dono do dado, faz a atualização, o que faz a prop mudar no filho.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.0000000</penalty>
+    <hidden>0</hidden>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <answer fraction="100" format="html">
+      <text><![CDATA[O filho emite um evento com o novo valor, e o pai, que é o dono do dado, faz a atualização.]]></text>
+      <feedback format="html"><text><![CDATA[Esse é o fluxo de dados do Vue: props descem, eventos sobem, e quem atualiza o dado é o seu dono (o pai).]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[O filho altera a prop diretamente, e o pai recebe o novo valor automaticamente.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. Props são somente leitura no filho; o Vue emite um aviso e o pai não é atualizado.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[O filho apaga a prop e cria outra com o mesmo nome.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. O filho não pode apagar nem recriar props; elas são definidas pelo pai.]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[Não há como mudar o valor; uma vez enviada, a prop nunca pode ser alterada por ninguém.]]></text>
+      <feedback format="html"><text><![CDATA[Incorreto. O pai pode alterar o dado a qualquer momento, e a prop recebida pelo filho é atualizada.]]></text></feedback>
+    </answer>
+    <tags>
+      <tag><text>dificil</text></tag>
+      <tag><text>conceitual</text></tag>
+      <tag><text>componentes</text></tag>
+    </tags>
+  </question>
+
+</quiz>
